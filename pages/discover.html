@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkup — Discover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/discover.css">
+</head>
+<body>
+
+  <header id="navbar"></header>
+
+  <!-- Main -->
+  <main class="discover container">
+    <section class="discover__intro" aria-labelledby="discover-heading">
+      <h1 id="discover-heading">Discover people</h1>
+      <p>Students on your campus with shared hobbies, movies, and music.</p>
+    </section>
+
+    <div class="search">
+      <span class="material-symbols-outlined">search</span>
+      <input id="search" type="search" placeholder="Search by name or interest" aria-label="Search by name or interest">
+    </div>
+
+    <div id="filters" class="filters" role="group" aria-label="Filter by interest">
+      <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="music" data-color="yellow" aria-pressed="false">Music</button>
+      <button class="filter" data-filter="gaming" data-color="blue" aria-pressed="false">Gaming</button>
+      <button class="filter" data-filter="coding" data-color="mint" aria-pressed="false">Coding</button>
+      <button class="filter" data-filter="movies" data-color="coral" aria-pressed="false">Movies</button>
+      <button class="filter" data-filter="sports" data-color="lavender" aria-pressed="false">Sports</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No one matches that search yet. Try a different interest.</p>
+  </main>
+
+
+  <script src="../js/discover.js"></script>
+  <script type="module">
+    import { mountAppShell } from '../js/app-shell.js';
+    mountAppShell('discover');
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set up your profile — Linkup</title>
+
+  <!-- Fonts matching css/global.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/onboarding.css" />
+</head>
+<body class="onboarding-page">
+  <main class="ob-layout">
+    <div class="ob-inner">
+
+      <!-- Brand + step counter -->
+      <header class="ob-topbar">
+        <span class="brand">
+          <span class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
+          <span class="brand-name">Linkup</span>
+        </span>
+        <span class="ob-step-count" id="step-count">Step 1 of 4</span>
+      </header>
+
+      <!-- Progress bar -->
+      <div class="ob-progress" role="progressbar" aria-label="Profile setup progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progress">
+        <div class="ob-progress-fill" id="progress-fill"></div>
+      </div>
+
+      <form class="ob-card" id="onboarding-form" novalidate>
+
+        <!-- Step 1: photo, full name, username -->
+        <section class="ob-step" data-step="1" aria-labelledby="step1-title">
+          <h1 class="ob-title" id="step1-title">Let's set up your profile</h1>
+          <p class="ob-subtitle">Add a photo and pick a username people can find you by.</p>
+
+          <div class="avatar-picker">
+            <div class="avatar-preview" id="avatar-preview">
+              <img id="avatar-img" alt="" hidden />
+              <span id="avatar-initials" aria-hidden="true">?</span>
+            </div>
+            <div class="avatar-actions">
+              <button type="button" class="btn btn-outline btn-small" id="avatar-btn">Choose photo</button>
+              <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp, image/gif" class="visually-hidden" tabindex="-1" aria-hidden="true" />
+              <p class="field-hint">JPG, PNG, WebP or GIF, up to 2 MB. Optional.</p>
+              <p class="field-error" id="avatar-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" class="input" maxlength="60" autocomplete="name" placeholder="Ananya Kapoor" />
+            <p class="field-error" id="full-name-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="username-wrap">
+              <span class="username-at" aria-hidden="true">@</span>
+              <input type="text" id="username" class="input" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ananya" />
+            </div>
+            <p class="field-hint">3–20 characters: lowercase letters, numbers and underscores.</p>
+            <p class="field-error" id="username-error" role="alert"></p>
+          </div>
+        </section>
+
+        <!-- Step 2: hobby chips -->
+        <section class="ob-step" data-step="2" aria-labelledby="step2-title" hidden>
+          <h1 class="ob-title" id="step2-title">What are you into?</h1>
+          <p class="ob-subtitle">Pick at least 3. We'll match you with people who share them.</p>
+
+          <div class="chip-grid" id="hobby-chips" role="group" aria-label="Hobbies">
+            <!-- Chips are rendered by js/onboarding.js from the HOBBIES list -->
+          </div>
+          <p class="chip-count" id="hobby-count" aria-live="polite">0 selected</p>
+          <p class="field-error" id="hobbies-error" role="alert"></p>
+        </section>
+
+        <!-- Step 3: favourite movie + song -->
+        <section class="ob-step" data-step="3" aria-labelledby="step3-title" hidden>
+          <h1 class="ob-title" id="step3-title">A few favourites</h1>
+          <p class="ob-subtitle">Great conversation starters. You can skip these.</p>
+
+          <div class="field">
+            <label for="fav-movie">Favourite movie</label>
+            <input type="text" id="fav-movie" class="input" maxlength="80" placeholder="Interstellar" />
+          </div>
+
+          <div class="field">
+            <label for="fav-song">Favourite song</label>
+            <input type="text" id="fav-song" class="input" maxlength="80" placeholder="Blinding Lights" />
+          </div>
+        </section>
+
+        <!-- Step 4: bio + live preview -->
+        <section class="ob-step" data-step="4" aria-labelledby="step4-title" hidden>
+          <h1 class="ob-title" id="step4-title">Say hi in a line</h1>
+          <p class="ob-subtitle">A short bio shows on your card in Discover.</p>
+
+          <div class="field">
+            <label for="bio">Bio</label>
+            <textarea id="bio" class="input textarea" maxlength="150" rows="3" placeholder="CS undergrad, chai addict, always up for a game."></textarea>
+            <p class="field-hint"><span id="bio-count">0</span>/150</p>
+          </div>
+
+          <p class="preview-label">Preview</p>
+          <article class="preview-card" aria-label="How your card will look">
+            <div class="preview-head">
+              <div class="preview-avatar" id="preview-avatar"></div>
+              <div class="preview-meta">
+                <p class="preview-name" id="preview-name"></p>
+                <p class="preview-username" id="preview-username"></p>
+              </div>
+            </div>
+            <p class="preview-bio" id="preview-bio"></p>
+            <div class="preview-chips" id="preview-chips"></div>
+          </article>
+
+          <p class="form-error" id="save-error" role="alert"></p>
+        </section>
+
+        <!-- Back / Next: fixed to the bottom of the screen on mobile -->
+        <div class="ob-nav">
+          <button type="button" class="btn btn-outline" id="back-btn" hidden>Back</button>
+          <button type="submit" class="btn btn-primary" id="next-btn">Next</button>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- guard.js runs on import: logged-out users go to auth, onboarded users go to discover -->
+  <script type="module" src="../js/onboarding.js"></script>
+</body>
+</html>
