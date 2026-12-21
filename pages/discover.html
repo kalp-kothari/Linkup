@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkup — Discover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/discover.css">
+</head>
+<body>
+
+  <!-- Top navbar -->
+  <header class="topbar">
+    <div class="topbar__inner container">
+      <a href="#" class="brand" aria-label="Linkup home">
+        <span class="brand__mark"><span class="material-symbols-outlined">forum</span></span>
+        <span class="brand__name">Linkup</span>
+      </a>
+
+      <nav class="topnav" aria-label="App navigation">
+        <a href="#discover" class="topnav__link is-active" aria-current="page">
+          <span class="material-symbols-outlined">explore</span>Discover
+        </a>
+        <a href="#requests" class="topnav__link">
+          <span class="material-symbols-outlined">group_add</span>Requests
+          <span class="badge">3</span>
+        </a>
+        <a href="#chat" class="topnav__link">
+          <span class="material-symbols-outlined">chat_bubble</span>Chat
+        </a>
+      </nav>
+
+      <div class="profile">
+        <button id="profile-btn" class="profile__btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Open profile menu">
+          <span class="avatar avatar--sm">MP</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div id="profile-menu" class="menu" role="menu" hidden>
+          <div class="menu__head">
+            <strong>Maya Patel</strong>
+            <span>@mayapatel</span>
+          </div>
+          <a href="#profile" role="menuitem">My profile</a>
+          <a href="#settings" role="menuitem">Settings</a>
+          <a href="#logout" role="menuitem" class="menu__danger">Log out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="discover container">
+    <section class="discover__intro" aria-labelledby="discover-heading">
+      <h1 id="discover-heading">Discover people</h1>
+      <p>Students on your campus with shared hobbies, movies, and music.</p>
+    </section>
+
+    <div class="search">
+      <span class="material-symbols-outlined">search</span>
+      <input id="search" type="search" placeholder="Search by name or interest" aria-label="Search by name or interest">
+    </div>
+
+    <div id="filters" class="filters" role="group" aria-label="Filter by interest">
+      <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="music" data-color="yellow" aria-pressed="false">Music</button>
+      <button class="filter" data-filter="gaming" data-color="blue" aria-pressed="false">Gaming</button>
+      <button class="filter" data-filter="coding" data-color="mint" aria-pressed="false">Coding</button>
+      <button class="filter" data-filter="movies" data-color="coral" aria-pressed="false">Movies</button>
+      <button class="filter" data-filter="sports" data-color="lavender" aria-pressed="false">Sports</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No one matches that search yet. Try a different interest.</p>
+  </main>
+
+  <!-- Mobile bottom tab bar -->
+  <nav class="tabbar" aria-label="Mobile navigation">
+    <a href="#discover" class="tabbar__link is-active" aria-current="page"><span class="material-symbols-outlined">explore</span>Discover</a>
+    <a href="#requests" class="tabbar__link"><span class="material-symbols-outlined">group_add</span>Requests<span class="badge badge--float">3</span></a>
+    <a href="#chat" class="tabbar__link"><span class="material-symbols-outlined">chat_bubble</span>Chat</a>
+    <a href="#profile" class="tabbar__link"><span class="material-symbols-outlined">person</span>Profile</a>
+  </nav>
+
+  <script src="../js/discover.js"></script>
+</body>
+</html>
