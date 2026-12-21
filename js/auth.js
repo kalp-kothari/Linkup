@@ -327,6 +327,67 @@ export async function logout() {
 
 // ============================================================
 // GOOGLE LOGIN (T7 — Tulsi)
-// Add the click listener for #google-login-btn using
-// supabase.auth.signInWithOAuth below this block.
 // ============================================================
+
+const AUTH_CALLBACK_URL = new URL('../pages/auth.html', import.meta.url).href;
+const googleLoginBtn = document.getElementById('google-login-btn');
+
+function setGoogleButtonLoading(isLoading) {
+  if (!googleLoginBtn) return;
+  googleLoginBtn.disabled = isLoading;
+  const label = googleLoginBtn.querySelector('span');
+  if (label) {
+    label.textContent = isLoading ? 'Redirecting to Google...' : 'Continue with Google';
+  }
+}
+
+function showOAuthErrorFromUrl() {
+  const searchParams = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const errorCode = searchParams.get('error') || hashParams.get('error');
+  const errorDesc = searchParams.get('error_description') || hashParams.get('error_description');
+
+  if (!errorCode && !errorDesc) return;
+
+  const message =
+    errorCode === 'access_denied'
+      ? 'Google sign-in was cancelled.'
+      : errorDesc || 'Google sign-in failed. Please try again.';
+
+  setText(activeTab === 'signup' ? 'signup-form-error' : 'login-form-error', message);
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+showOAuthErrorFromUrl();
+
+if (googleLoginBtn) {
+  googleLoginBtn.addEventListener('click', async () => {
+    clearAllMessages();
+    setGoogleButtonLoading(true);
+
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: AUTH_CALLBACK_URL,
+        },
+      });
+
+      if (error) {
+        setText(
+          activeTab === 'signup' ? 'signup-form-error' : 'login-form-error',
+          friendlyAuthError(error)
+        );
+        setGoogleButtonLoading(false);
+      }
+      // On success, the browser redirects to Google and returns to pages/auth.html,
+      // where guard.js detects the session and routes to onboarding or discover.
+    } catch (err) {
+      setText(
+        activeTab === 'signup' ? 'signup-form-error' : 'login-form-error',
+        friendlyAuthError(err)
+      );
+      setGoogleButtonLoading(false);
+    }
+  });
+}
