@@ -188,6 +188,14 @@
 
 /* Profile avatar */
 
+.chat-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+}
+
 .chat-avatar {
     display: grid;
     place-items: center;

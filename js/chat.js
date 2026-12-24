@@ -7,6 +7,7 @@ import { supabase } from './supabase.js';
 import { mountAppShell } from './app-shell.js';
 import { alertUser } from './notify.js';
 import { readCache, writeCache } from './cache.js';
+import { getFriendStatus, applyPresenceDot, onPresenceChange } from './presence.js';
 
 const friendList = document.getElementById('friend-list');
 const search = document.getElementById('friend-search');
@@ -19,6 +20,7 @@ const statusChip = document.getElementById('chat-status');
 const nameEl = document.getElementById('friend-name');
 const usernameEl = document.getElementById('friend-username');
 const headerAvatar = document.getElementById('header-avatar');
+const headerPresence = document.getElementById('header-presence');
 const conversationHeader = document.querySelector('.chat-conversation-header');
 const sidebarHeading = document.querySelector('.chat-sidebar-heading');
 
@@ -211,6 +213,22 @@ function previewText(item) {
   return last.content;
 }
 
+function acceptedFriendIds() {
+  return new Set(friends.map((f) => f.id));
+}
+
+function updatePresenceIndicators() {
+  const accepted = acceptedFriendIds();
+  friendList.querySelectorAll('[data-presence-id]').forEach((dot) => {
+    applyPresenceDot(dot, getFriendStatus(dot.dataset.presenceId, accepted));
+  });
+  if (selected?.kind === 'friend') {
+    applyPresenceDot(headerPresence, getFriendStatus(selected.id, accepted));
+  } else {
+    applyPresenceDot(headerPresence, null);
+  }
+}
+
 function renderFriends() {
   friendList.removeAttribute('aria-busy');
   const query = search.value.trim().toLowerCase();
@@ -238,6 +256,7 @@ function renderFriends() {
     return;
   }
 
+  const accepted = acceptedFriendIds();
   friendList.replaceChildren(...filtered.map((item) => {
     const key = keyOf(item);
     const button = el('button', `chat-friend${item.kind === 'group' ? ' chat-friend--group' : ''}`);
@@ -250,12 +269,23 @@ function renderFriends() {
     avatar.setAttribute('aria-hidden', 'true');
     fillAvatar(avatar, item);
 
+    let avatarNode = avatar;
+    if (item.kind === 'friend') {
+      const wrap = el('span', 'chat-avatar-wrap');
+      const dot = el('span', 'presence-dot');
+      dot.dataset.presenceId = item.id;
+      dot.setAttribute('role', 'img');
+      applyPresenceDot(dot, getFriendStatus(item.id, accepted));
+      wrap.append(avatar, dot);
+      avatarNode = wrap;
+    }
+
     const info = el('span', 'chat-person');
     const name = el('strong', null, displayName(item));
     const typingNow = typingText(key);
     const preview = typingNow ? el('p', 'chat-preview-typing', typingNow) : el('p', null, previewText(item));
     info.append(name, preview);
-    button.append(avatar, info);
+    button.append(avatarNode, info);
 
     if (unread.has(key)) {
       const dot = el('span', 'chat-unread');
@@ -373,6 +403,10 @@ async function openChat(item, { focus = true } = {}) {
   nameEl.textContent = displayName(item);
   usernameEl.textContent = item.kind === 'group' ? memberSummary(item) : (item.username ? `@${item.username}` : '');
   fillAvatar(headerAvatar, item);
+  applyPresenceDot(
+    headerPresence,
+    item.kind === 'friend' ? getFriendStatus(item.id, acceptedFriendIds()) : null,
+  );
   renderGroupActions();
   layout.classList.add('conversation-open');
   const param = item.kind === 'group' ? 'group' : 'id';
@@ -414,6 +448,7 @@ function closeChat() {
   nameEl.textContent = 'Select a chat';
   usernameEl.textContent = 'Start a conversation';
   fillAvatar(headerAvatar, null);
+  applyPresenceDot(headerPresence, null);
   renderGroupActions();
   history.replaceState(null, '', location.pathname);
   input.value = '';
@@ -1027,6 +1062,7 @@ document.getElementById('chat-back').addEventListener('click', closeChat);
   const auth = await mountAppShell('chat');
   if (!auth) return; // guard.js is redirecting
   me = { id: auth.user.id, profile: { kind: 'friend', ...auth.profile } };
+  onPresenceChange(updatePresenceIndicators);
   listen();
   await start();
   listenToGroups();
